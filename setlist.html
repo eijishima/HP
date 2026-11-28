@@ -156,6 +156,13 @@
       border-bottom: 2px solid #111;
     }
 
+    .year-count {
+      margin-left: 8px;
+      font-size: 12px;
+      font-weight: normal;
+      color: #999;
+    }
+
     .year-header:first-child {
       margin-top: 0;
     }
@@ -319,6 +326,11 @@
         const CLOSE_LABEL = "セトリを閉じる ▼";
 
         let lastYear = null;
+        const showsPerYear = {};
+        filtered.forEach(perf => {
+          const y = perf.date.slice(0, 4);
+          showsPerYear[y] = (showsPerYear[y] || 0) + 1;
+        });
 
         filtered.forEach(perf => {
           const year = perf.date.slice(0, 4);
@@ -327,7 +339,7 @@
           if (year !== lastYear) {
             const yearHeader = document.createElement("li");
             yearHeader.className = "year-header";
-            yearHeader.textContent = year;
+            yearHeader.innerHTML = `${year}<span class="year-count">${showsPerYear[year]}公演</span>`;
             resultList.appendChild(yearHeader);
             lastYear = year;
           }
